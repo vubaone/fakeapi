@@ -1,0 +1,50 @@
+# FakeAPI Apache configuration
+
+# Serve the tool at the site root and never expose directory listings.
+Options -Indexes -MultiViews
+DirectoryIndex index.php
+ServerSignature Off
+
+# Runtime records must only be accessed through the PHP endpoints.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^data(?:/|$) - [F,L,NC]
+</IfModule>
+
+# Deny application internals, dotfiles, encrypted records, and common backups.
+<FilesMatch "(^\.|^(?:private|sample)\.php$|\.bin$|\.(?:bak|conf|dist|ini|log|sql|swp)$|~$)">
+    Require all denied
+</FilesMatch>
+
+# This application only implements reads and form-style writes. Apache treats
+# HEAD like GET; other methods are rejected before PHP executes.
+<LimitExcept GET POST>
+    Require all denied
+</LimitExcept>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "no-referrer"
+    Header always set Permissions-Policy "camera=(), geolocation=(), microphone=()"
+    Header always set Content-Security-Policy "default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:;"
+    Header unset X-Powered-By
+    Header always unset X-Powered-By
+</IfModule>
+
+# Optional host modules; ignored when unavailable.
+<IfModule mod_evasive.c>
+    DOSHashTableSize 3097
+    DOSPageCount 10
+    DOSSiteCount 50
+    DOSPageInterval 1
+    DOSSiteInterval 1
+    DOSBlockingPeriod 10
+</IfModule>
+
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css application/javascript application/json
+</IfModule>
+
+# Used only when maintenance mode is enabled by the host or a future rule.
+ErrorDocument 503 /maintenance.php

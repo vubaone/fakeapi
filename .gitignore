@@ -1,0 +1,21 @@
+.DS_Store
+fakeapi/.DS_Store
+
+# Local editor/agent settings
+.claude/settings.local.json
+.codex/
+.idea/
+.vscode/
+
+# Local encrypted storage
+fakeapi/data/*
+!fakeapi/data/.gitkeep
+
+# Environment overrides
+.env
+.env.*
+.sync.env
+
+# Local machine and deployment helpers
+setup_link.sh
+sync.sh
