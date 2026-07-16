@@ -31,7 +31,12 @@ $key = isset($_GET['key']) ? $_GET['key'] : '';
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "Any",
         "isAccessibleForFree": true,
-        "codeRepository": "https://github.com/vubaone/fakeapi"
+        "codeRepository": "https://github.com/vubaone/fakeapi",
+        "publisher": {
+            "@type": "Organization",
+            "name": "VUBA",
+            "url": "https://vuba.one/"
+        }
     }
     </script>
     <?php endif; ?>
@@ -619,6 +624,37 @@ $key = isset($_GET['key']) ? $_GET['key'] : '';
         .project-link:hover { color: var(--accent); }
         .project-link .icon { width: 1rem; height: 1rem; }
 
+        .master-link {
+            position: fixed;
+            top: 1rem;
+            left: 1rem;
+            z-index: 60;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            min-height: 2.3rem;
+            padding: 0 0.8rem;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-pill);
+            background: var(--surface);
+            color: var(--text-muted);
+            box-shadow: var(--shadow-sm);
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-decoration: none;
+            transition: transform 0.15s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .master-link:hover {
+            transform: translateY(-1px);
+            color: var(--accent);
+            border-color: var(--border-strong);
+            box-shadow: var(--shadow-md);
+        }
+        .master-link:focus-visible { outline: none; box-shadow: 0 0 0 4px var(--accent-ring); }
+        .master-link .icon { width: 0.9rem; height: 0.9rem; }
+
         .theme-fab {
             position: fixed;
             top: 1rem;
@@ -668,6 +704,10 @@ $key = isset($_GET['key']) ? $_GET['key'] : '';
 </head>
 <body>
     <?php if (empty($key)): ?>
+        <a class="master-link" href="https://vuba.one/" rel="home" aria-label="Visit the VUBA main website">
+            VUBA
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
         <button class="icon-btn theme-fab" id="theme-toggle" type="button" aria-label="Toggle theme"></button>
         <div class="auth">
             <div class="auth__card">
